@@ -1,0 +1,24 @@
+pipeline {
+    agent any
+
+    stages {
+        stage('Clone repository') {
+            steps {
+                git branch: 'main',
+                    url: 'https://github.com/moha0230/Lezione8-DockerCompose.git'
+            }
+        }
+
+        stage('Build Frontend') {
+            steps {
+                sh 'docker build -t lezione9-frontend ./frontend'
+            }
+        }
+
+        stage('Build Backend') {
+            steps {
+                sh 'docker build -t lezione9-backend ./backend'
+            }
+        }
+    }
+}
